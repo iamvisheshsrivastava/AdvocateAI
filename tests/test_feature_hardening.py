@@ -28,6 +28,14 @@ def test_legal_action_guide_falls_back_for_unknown_issue(monkeypatch):
     assert guide["disclaimer"]
 
 
+def test_fallback_issue_type_matches_known_keywords():
+    assert legal_action_service._fallback_issue_type("I need to report my stolen phone") == "lost_phone"
+    assert legal_action_service._fallback_issue_type("My landlord won't return my security deposit") == "tenant_dispute"
+    assert legal_action_service._fallback_issue_type("The seller refused a refund for a defective product") == "consumer_complaint"
+    assert legal_action_service._fallback_issue_type("My employer has not paid my salary") == "employment_complaint"
+    assert legal_action_service._fallback_issue_type("completely unrelated text") == "unknown"
+
+
 def test_responsiveness_score_ranges_are_bounded():
     score = matching_service._compute_responsiveness_score(4, 8, 4)
 
