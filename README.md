@@ -1,5 +1,7 @@
 # AdvocateAI
 
+[![Tests](https://github.com/iamvisheshsrivastava/AdvocateAI/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/iamvisheshsrivastava/AdvocateAI/actions/workflows/tests.yml)
+
 AdvocateAI is an AI-assisted legal marketplace prototype that helps people understand a legal issue, review documents, prepare a case, and connect with relevant lawyers in one flow.
 
 The current build is focused on making the first steps of legal help easier: understanding the problem, organizing the case, and starting communication between clients and lawyers.
