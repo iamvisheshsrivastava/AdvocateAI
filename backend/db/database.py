@@ -39,9 +39,23 @@ def _get_pool():
     if _pool is None:
         with _pool_lock:
             if _pool is None:
-                _pool = pg_pool.ThreadedConnectionPool(
-                    1, int(os.getenv("DB_POOL_MAX", "10")), _raw_connect
-                )
+                maxconn = int(os.getenv("DB_POOL_MAX", "10"))
+                database_url = os.getenv("DATABASE_URL")
+                if database_url:
+                    _pool = pg_pool.ThreadedConnectionPool(
+                        1, maxconn, database_url, **_connect_kwargs()
+                    )
+                else:
+                    _pool = pg_pool.ThreadedConnectionPool(
+                        1,
+                        maxconn,
+                        host=os.getenv("DB_HOST", "localhost"),
+                        database=os.getenv("DB_NAME", "postgres"),
+                        user=os.getenv("DB_USER", "postgres"),
+                        password=os.getenv("DB_PASSWORD", "postgres"),
+                        port=int(os.getenv("DB_PORT", "5432")),
+                        **_connect_kwargs(),
+                    )
     return _pool
 
 
